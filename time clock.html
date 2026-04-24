@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #MyClockDisplay {
+        font-family: 'Arial', sans-serif;
+        color: #333;
+        font-size: 24px;
+        text-align: center;
+        padding: 20px;
+        border: 2px solid #333;
+        width: 200px;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        font-family: 'Arial', sans-serif;
+        color: #ffeaea;
+    }
+
+    body {
+        background-color: #c1c6ff;
+    }
+</style>
+
+<body>
+    <center>
+
+        <h2>Current Time</h2>
+        <div id="MyClockDisplay" onload="showTime()"></div>
+        <script>
+            function showtime() {
+                var date = new Date();
+                var h = date.getHours();
+                var m = date.getMinutes();
+                var s = date.getSeconds();
+                var session = "AM";
+
+                if (h > 12) {
+                    h = h - 12;
+                    session = "PM";
+                }
+
+                h = (h < 10) ? "0" + h : h;
+                m = (m < 10) ? "0" + m : m;
+                s = (s < 10) ? "0" + s : s;
+
+                var time = h + ":" + m + ":" + s + " " + session;
+                document.getElementById("MyClockDisplay").innerText = time;
+                setTimeout(showtime, 1000);
+
+            }
+
+            showtime();
+
+
+        </script>
+        <br>
+        <img
+            src="data:image/jpeg;base64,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">
+        <br>
+        <p>I am counting the time"</p>
+</body>
+
+</html>
